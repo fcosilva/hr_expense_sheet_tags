@@ -1,0 +1,85 @@
+# Translation for hr_expense_sheet_tags
+# Language: es
+
+msgid ""
+msgstr ""
+"Project-Id-Version: hr_expense_sheet_tags 17.0\n"
+"POT-Creation-Date: 2026-03-13 00:00+0000\n"
+"PO-Revision-Date: 2026-03-13 00:00+0000\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.module.module,shortdesc:hr_expense_sheet_tags.module_hr_expense_sheet_tags
+msgid "HR Expense Sheet Tags"
+msgstr "Etiquetas para gastos e informes de gastos"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.module.module,summary:hr_expense_sheet_tags.module_hr_expense_sheet_tags
+msgid "Add tags to expenses and expense reports for classification"
+msgstr "Agrega etiquetas para clasificar gastos e informes de gastos"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model,name:hr_expense_sheet_tags.model_hr_expense_sheet_tag
+msgid "Expense Report Tag"
+msgstr "Etiqueta de informe de gastos"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.actions.act_window,name:hr_expense_sheet_tags.action_hr_expense_sheet_tags
+#: model:ir.ui.menu,name:hr_expense_sheet_tags.menu_hr_expense_sheet_tags
+msgid "Expense Report Tags"
+msgstr "Etiquetas de informes de gastos"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense__tag_ids
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet__tag_ids
+msgid "Tags"
+msgstr "Etiquetas"
+
+#. module: hr_expense_sheet_tags
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet_tags.hr_expense_view_search_tags
+#: model_terms:ir.ui.view,arch_db:hr_expense_sheet_tags.hr_expense_sheet_view_search_tags
+msgid "Tagged"
+msgstr "Etiquetados"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet_tag__color
+msgid "Color"
+msgstr "Color"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet_tag__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet_tag__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet_tag__sheet_ids
+msgid "Expense Reports"
+msgstr "Informes de gastos"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet_tag__expense_ids
+msgid "Expenses"
+msgstr "Gastos"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.rule,name:hr_expense_sheet_tags.hr_expense_sheet_tag_rule_multi_company
+msgid "Expense Sheet Tag multi-company"
+msgstr "Etiqueta de informes de gastos multi-compañía"
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.constraint,message:hr_expense_sheet_tags.constraint_hr_expense_sheet_tag_name_company_uniq
+msgid "The tag name must be unique per company."
+msgstr "El nombre de la etiqueta debe ser único por compañía."
+
+#. module: hr_expense_sheet_tags
+#: model:ir.model.fields,field_description:hr_expense_sheet_tags.field_hr_expense_sheet_tag__name
+msgid "Name"
+msgstr "Nombre"

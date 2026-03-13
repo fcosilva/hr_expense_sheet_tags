@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_hr_expense_sheet_tag_tree" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.tag.tree</field>
+        <field name="model">hr.expense.sheet.tag</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_expense_sheet_tag_form" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.tag.form</field>
+        <field name="model">hr.expense.sheet.tag</field>
+        <field name="arch" type="xml">
+            <form string="Expense Report Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_expense_sheet_tags" model="ir.actions.act_window">
+        <field name="name">Expense Report Tags</field>
+        <field name="res_model">hr.expense.sheet.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_expense_sheet_tags"
+        name="Expense Report Tags"
+        parent="hr_expense.menu_hr_expense_configuration"
+        action="action_hr_expense_sheet_tags"
+        sequence="20"
+        groups="hr_expense.group_hr_expense_manager"
+    />
+</odoo>

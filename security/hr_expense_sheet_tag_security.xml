@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="hr_expense_sheet_tag_rule_multi_company" model="ir.rule">
+        <field name="name">Expense Sheet Tag multi-company</field>
+        <field name="model_id" ref="model_hr_expense_sheet_tag"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('hr_expense.group_hr_expense_user')), (4, ref('hr_expense.group_hr_expense_manager'))]"/>
+    </record>
+</odoo>
