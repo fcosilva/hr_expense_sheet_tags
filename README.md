@@ -17,7 +17,9 @@ Agregar una capa simple de clasificación para gastos y reportes de gastos sin a
   - `Gastos > Configuración > Etiquetas de informes de gastos`
 - Personalización del PDF `Reporte de gastos`:
   - Cabecera con `Fecha reporte` y `Estado`.
-  - Detalle con columna `Categoría` y etiqueta `Descripción`.
+  - Detalle con columna `Categoría`, etiqueta `Descripción` y `Distribución analítica` (cuenta + porcentaje).
+  - Se elimina `Precio unitario` y `Cantidad` para optimizar espacio en contextos donde la cantidad es siempre 1.
+  - El reporte prioriza `Impuesto` (monto) y `Total` por línea.
 - Anexos PDF mejorados para auditoría:
   - Separador entre el reporte principal y los anexos.
   - Se anexan sustentos de líneas (`hr.expense`).

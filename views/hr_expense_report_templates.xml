@@ -32,9 +32,56 @@
             <th class="text-start">Categoría</th>
         </xpath>
 
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[3]" position="after">
+            <th class="text-start">Distribución analítica</th>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[5]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[6]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[7]" position="replace">
+            <th class="text-end">Impuesto</th>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[last()]" position="replace">
+            <th class="text-end">Total</th>
+        </xpath>
+
         <xpath expr="//table[hasclass('o_table')]/tbody/tr/td[2]" position="after">
             <td class="text-start">
                 <span t-field="line.product_id"/>
+            </td>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/tbody/tr/td[3]" position="after">
+            <td class="text-start">
+                <t t-if="line.analytic_distribution">
+                    <t t-foreach="line.analytic_distribution.items()" t-as="dist">
+                        <div>
+                            <span t-out="o.env['account.analytic.account'].browse(int(dist[0])).display_name"/>
+                            <span t-out="' (' + str(dist[1]) + '%)'"/>
+                        </div>
+                    </t>
+                </t>
+            </td>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/tbody/tr/td[5]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/tbody/tr/td[6]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/tbody/tr/td[7]" position="replace">
+            <td class="text-end">
+                <span t-field="line.tax_amount" t-options='{"widget": "monetary", "display_currency": o.company_currency_id}'/>
             </td>
         </xpath>
     </template>
