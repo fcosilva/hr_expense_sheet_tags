@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_expense_sheet_inherit_openlab" inherit_id="hr_expense.report_expense_sheet">
+        <xpath expr="//div[hasclass('row', 'o_header')]/div[1]/div[last()]" position="after">
+            <div class="row">
+                <div class="col-3 fw-bold">
+                    <span>Fecha reporte:</span>
+                </div>
+                <div class="col-9 text-muted">
+                    <span t-if="o.accounting_date" t-field="o.accounting_date"/>
+                    <span t-else="" t-field="o.create_date" t-options='{"widget": "date"}'/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('row', 'o_header')]/div[2]/div[last()]" position="after">
+            <div class="row">
+                <div class="col-3 fw-bold">
+                    <span>Estado:</span>
+                </div>
+                <div class="col-9 text-muted">
+                    <span t-field="o.state"/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[2]" position="replace">
+            <th class="text-start">Descripción</th>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/thead/tr/th[2]" position="after">
+            <th class="text-start">Categoría</th>
+        </xpath>
+
+        <xpath expr="//table[hasclass('o_table')]/tbody/tr/td[2]" position="after">
+            <td class="text-start">
+                <span t-field="line.product_id"/>
+            </td>
+        </xpath>
+    </template>
+
+    <template id="report_expense_sheet_report_attachments_separator">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page o_content_pdf">
+                        <h2>Anexos de Cabecera del Reporte</h2>
+                        <p>
+                            <strong>Reporte:</strong>
+                            <span t-field="o.name"/>
+                        </p>
+                        <p>
+                            Estos anexos corresponden a documentos cargados en la cabecera del reporte de gastos.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_expense_sheet_attachments_separator">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page o_content_pdf">
+                        <h2>Anexos del Reporte</h2>
+                        <p>
+                            <strong>Reporte:</strong>
+                            <span t-field="o.name"/>
+                        </p>
+                        <p>
+                            A continuación se incluyen los sustentos anexos del reporte de gastos.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_expense_sheet_report_attachments_separator" model="ir.actions.report">
+        <field name="name">Expense Report Header Attachments Separator</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_expense_sheet_tags.report_expense_sheet_report_attachments_separator</field>
+        <field name="report_file">hr_expense_sheet_tags.report_expense_sheet_report_attachments_separator</field>
+    </record>
+
+    <record id="action_report_expense_sheet_attachments_separator" model="ir.actions.report">
+        <field name="name">Expense Report Attachments Separator</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_expense_sheet_tags.report_expense_sheet_attachments_separator</field>
+        <field name="report_file">hr_expense_sheet_tags.report_expense_sheet_attachments_separator</field>
+    </record>
+</odoo>

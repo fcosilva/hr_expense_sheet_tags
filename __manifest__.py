@@ -13,6 +13,7 @@
         "views/hr_expense_views.xml",
         "views/hr_expense_sheet_tag_views.xml",
         "views/hr_expense_sheet_views.xml",
+        "views/hr_expense_report_templates.xml",
     ],
     "installable": True,
     "application": False,

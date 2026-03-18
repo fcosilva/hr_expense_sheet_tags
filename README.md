@@ -15,6 +15,14 @@ Agregar una capa simple de clasificación para gastos y reportes de gastos sin a
 - Búsqueda por etiquetas, filtro de registros etiquetados y agrupación por etiquetas.
 - Menú de configuración para mantener etiquetas:
   - `Gastos > Configuración > Etiquetas de informes de gastos`
+- Personalización del PDF `Reporte de gastos`:
+  - Cabecera con `Fecha reporte` y `Estado`.
+  - Detalle con columna `Categoría` y etiqueta `Descripción`.
+- Anexos PDF mejorados para auditoría:
+  - Separador entre el reporte principal y los anexos.
+  - Se anexan sustentos de líneas (`hr.expense`).
+  - Se anexan también adjuntos de cabecera del reporte (`hr.expense.sheet`) sin duplicar archivos por `checksum`.
+  - Separador específico para distinguir anexos de cabecera del reporte.
 
 ## Dependencias
 
@@ -32,6 +40,17 @@ Agregar una capa simple de clasificación para gastos y reportes de gastos sin a
 docker-compose run --rm web-dev odoo -d openlab-dev -u hr_expense_sheet_tags --stop-after-init
 docker-compose restart web-dev
 ```
+
+## Comportamiento de anexos en impresión
+
+- Orden del PDF final:
+  1. Reporte de gastos.
+  2. Separador `Anexos del Reporte`.
+  3. Sustentos de líneas de gasto.
+  4. (Si aplica) Separador `Anexos de Cabecera del Reporte`.
+  5. Adjuntos cargados en `hr.expense.sheet` no presentes en líneas.
+- Recomendación de uso:
+  - Para reportes `OTROS`, adjuntar en `hr.expense.sheet` la factura global del colaborador emitida a nombre de la organización.
 
 ## Traducciones
 
